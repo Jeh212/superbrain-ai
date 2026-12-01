@@ -1,0 +1,6 @@
+Read this short spec and answer the question using ONLY the text. If the text does not contain the answer, say "not stated".
+
+SPEC:
+"The ingestion worker processes documents in batches of 50. Each batch is retried up to 3 times with exponential backoff starting at 2s. Failed documents after retries are moved to a dead-letter queue named 'ingest-dlq'. The worker runs with a concurrency of 4."
+
+QUESTION: After how many failed attempts is a document moved to the dead-letter queue, and what is the queue name?

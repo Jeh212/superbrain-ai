@@ -1,0 +1,12 @@
+Find and fix the bug in this JavaScript. Explain the root cause in one sentence, then give the corrected code.
+
+```js
+async function fetchAll(ids) {
+  const results = [];
+  ids.forEach(async (id) => {
+    const r = await fetch(`/api/items/${id}`);
+    results.push(await r.json());
+  });
+  return results;
+}
+```

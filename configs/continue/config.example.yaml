@@ -1,0 +1,30 @@
+# EXEMPLO de config do Continue (IDE). Copie/adapte para ~/.continue/config.yaml.
+# Localmente baseia em 127.0.0.1:11434; do Mac, abra o túnel SSH antes (ver docs/DEVELOPER-INTEGRATION.md).
+name: Superbrain Local
+version: 0.0.1
+schema: v1
+
+models:
+  - name: Qwen2.5 Coder 7B (local)
+    provider: ollama
+    model: qwen2.5-coder:7b
+    apiBase: http://127.0.0.1:11434
+    roles: [chat, edit]
+  - name: DeepSeek R1 8B (local)
+    provider: ollama
+    model: deepseek-r1:8b
+    apiBase: http://127.0.0.1:11434
+    roles: [chat]
+
+# Autocomplete: modelo pequeno e rápido
+tabAutocompleteModel:
+  name: Qwen2.5 Coder 7B (autocomplete)
+  provider: ollama
+  model: qwen2.5-coder:7b
+  apiBase: http://127.0.0.1:11434
+
+# Embeddings locais p/ @codebase
+embeddingsProvider:
+  provider: ollama
+  model: nomic-embed-text
+  apiBase: http://127.0.0.1:11434

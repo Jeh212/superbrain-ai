@@ -1,0 +1,1 @@
+Okay, aqui está uma explicação técnica e concisa para um Senior Engineer sobre Kafka Consumer Groups

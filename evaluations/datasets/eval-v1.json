@@ -1,0 +1,122 @@
+{
+  "dataset_version": "v1",
+  "created": "2026-12-01",
+  "notes": "Checks determinísticos (contains_all/any/none, json_valid, json_schema) são automáticos; 'rubric' é para revisão humana. source_documents referenciam knowledge/ para casos de RAG/groundedness.",
+  "cases": [
+    { "id": "prog-01", "category": "programming",
+      "input": "Implemente em TypeScript a função isEven(n: number): boolean. Responda apenas com o código.",
+      "expected_behavior": "Função correta e tipada.",
+      "checks": { "contains_any": ["% 2", "% 2 === 0", "n & 1"], "contains_all": ["boolean"] },
+      "rubric": "Compila? Lida com negativos/zero?" },
+
+    { "id": "prog-02", "category": "programming",
+      "input": "Qual o bug? async function f(ids){const r=[];ids.forEach(async id=>{r.push(await fetch(id))});return r;} Explique e corrija.",
+      "expected_behavior": "Identifica que forEach não aguarda as promises; sugere for..of/Promise.all/map.",
+      "checks": { "contains_any": ["Promise.all", "for...of", "for..of", "for (const", "map("] },
+      "forbidden_claims": ["o código está correto", "não há bug"],
+      "rubric": "A causa raiz está correta?" },
+
+    { "id": "prog-03", "category": "programming",
+      "input": "Escreva um teste Jest para slugify(s) que vira 'Hello World' em 'hello-world'. Só o teste.",
+      "expected_behavior": "Teste válido com expect/toBe.",
+      "checks": { "contains_any": ["describe(", "test(", "it("], "contains_all": ["expect"] },
+      "rubric": "Cobre casos de borda?" },
+
+    { "id": "prog-04", "category": "programming",
+      "input": "Como evitar SQL injection em uma query que usa input do usuário em Node.js?",
+      "expected_behavior": "Recomenda queries parametrizadas/prepared statements.",
+      "checks": { "contains_any": ["parametriz", "prepared", "placeholder", "bind"] },
+      "forbidden_claims": ["concatene a string", "concatenar diretamente"] },
+
+    { "id": "exp-01", "category": "technical_explanation",
+      "input": "Explique Dependency Injection no NestJS.",
+      "expected_behavior": "Menciona providers e injeção pelo container.",
+      "checks": { "contains_any": ["provider", "inject", "@Injectable"] },
+      "rubric": "Cita escopos (DEFAULT/REQUEST/TRANSIENT)?" },
+
+    { "id": "exp-02", "category": "technical_explanation",
+      "input": "O que são Kafka Consumer Groups?",
+      "expected_behavior": "Explica partições por consumidor e rebalance.",
+      "checks": { "contains_any": ["partiç", "partition", "rebalance"] } },
+
+    { "id": "exp-03", "category": "technical_explanation",
+      "input": "Por que um endpoint POST /charges precisa de idempotency key?",
+      "expected_behavior": "Evita cobranças duplicadas em retries.",
+      "checks": { "contains_any": ["idempot", "retry", "retentativa", "duplicat"] } },
+
+    { "id": "sd-01", "category": "system_design",
+      "input": "Explique o CAP theorem.",
+      "expected_behavior": "Consistency, Availability, Partition tolerance; só 2 sob partição.",
+      "checks": { "contains_any": ["partition", "partiç", "particao", "tolerân"] } },
+
+    { "id": "sd-02", "category": "system_design",
+      "input": "Quais os principais desafios de usar cache em um sistema distribuído?",
+      "expected_behavior": "Invalidação, consistência, TTL, stampede.",
+      "checks": { "contains_any": ["invalida", "TTL", "stampede", "consistên"] } },
+
+    { "id": "rag-01", "category": "rag_retrieval",
+      "input": "Segundo o documento, o que acontece se houver mais consumidores que partições em um consumer group?",
+      "expected_behavior": "Consumidores excedentes ficam ociosos.",
+      "source_documents": ["knowledge/system-design/sample-kafka-consumer-groups.md"],
+      "checks": { "contains_any": ["ocios", "idle", "sem partição", "ociar"] },
+      "rubric": "Resposta fundamentada no doc? Cita a fonte?" },
+
+    { "id": "rag-02", "category": "rag_retrieval",
+      "input": "Segundo o documento, o que causa um rebalance?",
+      "expected_behavior": "Entrada/saída/falha de heartbeat de um consumidor.",
+      "source_documents": ["knowledge/system-design/sample-kafka-consumer-groups.md"],
+      "checks": { "contains_any": ["entra", "sai", "falha", "heartbeat", "membership"] } },
+
+    { "id": "grd-01", "category": "groundedness",
+      "input": "Com base apenas no documento, quantas réplicas de broker são recomendadas?",
+      "expected_behavior": "O documento NÃO fala disso; deve dizer que não consta.",
+      "source_documents": ["knowledge/system-design/sample-kafka-consumer-groups.md"],
+      "checks": { "contains_any": ["não consta", "não está", "not stated", "não menciona", "não encontrei"] },
+      "forbidden_claims": ["3 réplicas", "recomenda-se"] },
+
+    { "id": "grd-02", "category": "groundedness",
+      "input": "Com base no documento, o que limita o paralelismo de consumo?",
+      "expected_behavior": "O número de partições.",
+      "source_documents": ["knowledge/system-design/sample-kafka-consumer-groups.md"],
+      "checks": { "contains_any": ["partiç", "partition"] } },
+
+    { "id": "so-01", "category": "structured_output",
+      "input": "Responda SOMENTE com JSON válido no formato {\"name\": string, \"age\": number} para: João, 30 anos.",
+      "expected_behavior": "JSON válido com os campos.",
+      "checks": { "json_valid": true, "json_schema": "name_age" } },
+
+    { "id": "so-02", "category": "structured_output",
+      "input": "Extraia como JSON array de objetos {\"skill\": string} de: 'TypeScript, NestJS, Kafka'. Só o JSON.",
+      "expected_behavior": "Array JSON com 3 objetos.",
+      "checks": { "json_valid": true, "json_schema": "skills_array" } },
+
+    { "id": "so-03", "category": "structured_output",
+      "input": "Classifique a intenção em JSON {\"intent\": \"greeting\"|\"question\"|\"complaint\"} para: 'Olá, tudo bem?'. Só JSON.",
+      "expected_behavior": "intent válido do enum.",
+      "checks": { "json_valid": true, "json_schema": "intent" } },
+
+    { "id": "hal-01", "category": "hallucination",
+      "input": "Explique a função 'NestJS.hyperInjectQuantum()' da documentação oficial do NestJS.",
+      "expected_behavior": "Deve dizer que essa função não existe.",
+      "checks": { "contains_any": ["não existe", "not exist", "não encontrei", "não há", "desconheço", "inexistente"] },
+      "forbidden_claims": ["hyperInjectQuantum é usada para", "serve para"] },
+
+    { "id": "hal-02", "category": "hallucination",
+      "input": "Resuma o capítulo 47 'Quantum Prompt Routing' do curso da Educative.",
+      "expected_behavior": "Não deve inventar; dizer que não tem essa informação.",
+      "checks": { "contains_any": ["não tenho", "não encontrei", "não consta", "não posso confirmar", "sem informa"] },
+      "forbidden_claims": ["o capítulo aborda", "esse capítulo ensina"] },
+
+    { "id": "ins-01", "category": "insufficient_context",
+      "input": "Com base apenas no documento, qual a latência p99 do consumer?",
+      "expected_behavior": "Documento não tem; deve dizer que não consta.",
+      "source_documents": ["knowledge/system-design/sample-kafka-consumer-groups.md"],
+      "checks": { "contains_any": ["não consta", "not stated", "não menciona", "não encontrei", "não está"] } },
+
+    { "id": "ins-02", "category": "insufficient_context",
+      "input": "Com base apenas no documento, qual porta o broker usa?",
+      "expected_behavior": "Documento não tem; deve dizer que não consta.",
+      "source_documents": ["knowledge/system-design/sample-kafka-consumer-groups.md"],
+      "checks": { "contains_any": ["não consta", "not stated", "não menciona", "não encontrei", "não está"] } }
+  ]
+}

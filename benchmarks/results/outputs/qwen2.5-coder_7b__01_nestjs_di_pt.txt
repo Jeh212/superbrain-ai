@@ -1,0 +1,51 @@
+Dependency Injection (DI) é um padrão de design que ajuda a reduzir a dependência direta entre objetos, tornando o código mais modular, testável e reutilizável. No contexto do NestJS, DI é implementado através de um container de injeção de dependência que gerencia a criação e a injeção de objetos (providers) em outros objetos (services, controllers, etc.).
+
+### Como o Container de DI Resolve Providers
+
+O container de DI no NestJS resolve providers de acordo com suas dependências. Quando um provider é solicitado, o container verifica suas dependências e resolve cada uma delas, criando instâncias conforme necessário. Se uma dependência já foi criada anteriormente, o container reutiliza a instância existente, o que é conhecido como "singleton" ou "transient" dependendo do escopo.
+
+### Escopos de Providers
+
+1. **DEFAULT**: O padrão é "singleton". Um provider é criado uma única vez e compartilhado entre todas as partes do aplicativo.
+2. **REQUEST**: Cada requisição HTTP cria uma nova instância do provider. Ótimo para providers que precisam de estado específico por requisição.
+3. **TRANSIENT**: Cada injeção cria uma nova instância do provider. Ótimo para providers que não precisam de estado compartilhado.
+
+### Exemplo de Provider Injetado em um Service
+
+Vamos considerar um exemplo simples de um serviço que usa um provider injetado.
+
+```typescript
+// Definindo um provider
+@Injectable()
+export class DatabaseService {
+  connect(): void {
+    console.log('Conectando ao banco de dados...');
+  }
+}
+
+// Definindo um service que usa o provider injetado
+@Injectable()
+export class UserService {
+  constructor(private readonly databaseService: DatabaseService) {}
+
+  async createUser(name: string): Promise<void> {
+    this.databaseService.connect();
+    console.log(`Criando usuário: ${name}`);
+  }
+}
+
+// Definindo um controller que usa o service injetado
+@Controller('users')
+export class UserController {
+  constructor(private readonly userService: UserService) {}
+
+  @Post()
+  async createUser(@Body() user: { name: string }): Promise<void> {
+    await this.userService.createUser(user.name);
+  }
+}
+```
+
+### Explicação do Código
+
+1. **DatabaseService**: Este é um provider que simula a conexão

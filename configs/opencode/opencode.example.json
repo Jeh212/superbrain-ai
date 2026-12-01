@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "//": "EXEMPLO — não substitui sua config. Copie o bloco 'provider.ollama' para ~/.config/opencode/opencode.json. Localmente use baseURL 127.0.0.1:11434/v1; do Mac, via túnel SSH (ver docs/DEVELOPER-INTEGRATION.md).",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (Superbrain local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:7b": { "name": "Qwen2.5 Coder 7B (local)" },
+        "deepseek-r1:8b": { "name": "DeepSeek R1 8B (local)" },
+        "qwen3:8b": { "name": "Qwen3 8B (local)" }
+      }
+    }
+  }
+}

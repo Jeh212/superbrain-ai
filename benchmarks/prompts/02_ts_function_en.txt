@@ -1,0 +1,1 @@
+Implement a well-typed TypeScript `debounce<T extends (...args: any[]) => void>(fn: T, waitMs: number)` function that returns a debounced version of `fn`, with a `.cancel()` method. Preserve parameter types. Return only the implementation with brief JSDoc.

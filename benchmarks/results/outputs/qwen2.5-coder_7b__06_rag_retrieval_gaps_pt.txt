@@ -1,0 +1,32 @@
+**Retrieval Gaps em Sistemas RAG**
+
+**O que são Retrieval Gaps?**
+Os Retrieval Gaps ocorrem em sistemas de Recuperação de Informação (RAG) quando o componente de recuperação (retriever) não consegue identificar ou recuperar os chunks relevantes para responder a uma consulta. Isso leva a respostas imprecisas ou irrelevantes.
+
+**Causas Comuns:**
+
+1. **Chunking Ruim:**
+   - **Descrição:** Os chunks não são suficientemente granulares ou específicos para capturar a informação relevante.
+   - **Mitigação:** Aumentar a granularidade dos chunks, garantindo que cada chunk seja específico para um tópico ou ideia.
+
+2. **Embeddings Fracos:**
+   - **Descrição:** Os embeddings dos chunks ou das consultas são fracos, dificultando a correspondência entre eles.
+   - **Mitigação:** Treinar modelos de embeddings mais robustos ou usar técnicas de fine-tuning para melhorar a qualidade dos embeddings.
+
+3. **Top-k Baixo:**
+   - **Descrição:** O número de chunks retornados pelo retriever (top-k) é muito baixo, não capturando a diversidade de informações necessárias.
+   - **Mitigação:** Aumentar o valor de k para garantir que mais chunks sejam considerados.
+
+4. **Mismatch de Idioma:**
+   - **Descrição:** A linguagem da consulta não corresponde à linguagem dos chunks, dificultando a correspondência.
+   - **Mitigação:** Garantir que todos os chunks e consultas estejam em uma única linguagem.
+
+**Como Detectar e Mitigar Retrieval Gaps:**
+
+1. **Monitoramento de Métricas:**
+   - **Descrição:** Usar métricas como Recall@k e Precision@k para monitorar a eficácia do retriever.
+   - **Mitigação:** Ajustar parâmetros do retriever com base nas métricas.
+
+2. **Análise de Consultas e Respostas:**
+   - **Descrição:** Analisar consultas que resultam em gaps e entender por que os chunks relevantes não foram recuperados.
+   - **Mitigação:** Implementar feedback loop para ajustar o modelo com base nas consultas fracassadas.

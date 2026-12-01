@@ -1,0 +1,1 @@
+Explique o conceito de Dependency Injection no NestJS para um Senior Engineer. Cubra: o que é, como o container de DI resolve providers, escopos (DEFAULT, REQUEST, TRANSIENT), e um exemplo curto de um provider injetado em um service. Seja técnico e conciso.

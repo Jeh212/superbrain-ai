@@ -1,0 +1,2 @@
+**Dependency Injection (DI) no NestJS**  
+DI é um padrão de design que permite a injeção de dependências em classes, decuplando a lógica de criação de objetos. No NestJS, o container de DI gerencia a resolução de *providers* (classes, interfaces ou fun

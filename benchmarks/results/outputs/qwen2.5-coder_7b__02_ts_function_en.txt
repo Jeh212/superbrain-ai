@@ -1,0 +1,29 @@
+```typescript
+/**
+ * Debounces a function, delaying its execution until after a specified wait time has elapsed since the last time it was invoked.
+ * @param fn - The function to debounce.
+ * @param waitMs - The wait time in milliseconds.
+ * @returns A debounced function with a `.cancel()` method.
+ */
+function debounce<T extends (...args: any[]) => void>(fn: T, waitMs: number): T & { cancel: () => void } {
+    let timeoutId: NodeJS.Timeout | null = null;
+
+    const debouncedFn = function(...args: Parameters<T>): ReturnType<T> {
+        if (timeoutId) {
+            clearTimeout(timeoutId);
+        }
+        timeoutId = setTimeout(() => {
+            fn(...args);
+        }, waitMs);
+    } as T;
+
+    debouncedFn.cancel = () => {
+        if (timeoutId) {
+            clearTimeout(timeoutId);
+            timeoutId = null;
+        }
+    };
+
+    return debouncedFn;
+}
+```

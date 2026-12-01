@@ -1,0 +1,33 @@
+```typescript
+import { slugify } from './slugify'; // Adjust the import path as necessary
+
+describe('slugify function', () => {
+  it('should convert normal input to a slug', () => {
+    expect(slugify('Hello World')).toBe('hello-world');
+  });
+
+  it('should handle leading spaces', () => {
+    expect(slugify(' Hello World')).toBe('hello-world');
+  });
+
+  it('should handle trailing spaces', () => {
+    expect(slugify('Hello World ')).toBe('hello-world');
+  });
+
+  it('should handle leading and trailing spaces', () => {
+    expect(slugify(' Hello World ')).toBe('hello-world');
+  });
+
+  it('should handle special characters', () => {
+    expect(slugify('Hello, World!')).toBe('hello-world');
+  });
+
+  it('should handle empty string', () => {
+    expect(slugify('')).toBe('');
+  });
+
+  it('should handle already-slugified input', () => {
+    expect(slugify('hello-world')).toBe('hello-world');
+  });
+});
+```

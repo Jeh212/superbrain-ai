@@ -1,0 +1,5 @@
+Okay, vamos ao ponto.
+
+## O que são "Retrieval Gaps"
+
+Em sistemas

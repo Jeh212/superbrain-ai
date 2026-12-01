@@ -1,0 +1,52 @@
+Here's the Jest test file for the `slugify` function:
+
+```typescript
+import { slugify } from './path/to/slugify';
+
+describe('slugify', () => {
+  it('should convert normal input to lowercase slug', () => {
+    expect(slugify('Hello World')).toBe('hello-world');
+  });
+
+  it('should handle leading and trailing spaces', () => {
+    expect(slugify('  Hello World  ')).toBe('hello-world');
+  });
+
+  it('should handle special characters', () => {
+    expect(slugify('This!@#$%^&*()is a test')).toBe('this-is-a-test');
+  });
+
+  it('should handle empty string', () => {
+    expect(slugify('')).toBe('');
+  });
+
+  it('should handle already slugified input', () => {
+    expect(slugify('hello-world')).toBe('hello-world');
+  });
+
+  it('should handle multiple consecutive separators', () => {
+    expect(slugify('hello---world')).toBe('hello-world');
+  });
+
+  it('should handle uppercase letters', () => {
+    expect(slugify('HeLLo WoRLD')).toBe('hello-world');
+  });
+
+  it('should handle numbers', () => {
+    expect(slugify('hello123world')).toBe('hello123world');
+  });
+
+  it('should handle accented characters', () => {
+    expect(slugify('café')).toBe('cafe');
+  });
+});
+```
+
+This test file covers:
+1. Basic slugification with spaces
+2. Leading/trailing spaces removal
+3. Special character replacement
+4. Empty string handling
+5. Already slugified input
+6. Multiple consecutive separators
+7. Uppercase letters conversion

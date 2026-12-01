@@ -1,0 +1,1 @@
+Analyze idempotency in a payments API. Explain why a `POST /charges` endpoint needs an idempotency key, how to implement it (key storage, request fingerprint, handling concurrent retries), and the failure modes it prevents. Be technical and concise.

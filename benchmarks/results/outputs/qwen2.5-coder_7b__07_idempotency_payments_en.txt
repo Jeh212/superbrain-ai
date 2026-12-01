@@ -1,0 +1,52 @@
+Idempotency in a payments API ensures that a request can be safely repeated multiple times without changing the result. This is crucial for operations like creating charges, where a failed request might be retried, leading to duplicate charges if not handled properly.
+
+### Why a `POST /charges` Endpoint Needs an Idempotency Key
+
+1. **Retry Handling**: Network issues or application failures can cause requests to be retried. Without idempotency, these retries could result in duplicate charges.
+2. **Concurrency**: Multiple users or systems might attempt to create the same charge simultaneously, leading to conflicts if not managed correctly.
+
+### Implementing Idempotency
+
+#### Key Storage
+
+- **Database**: Store the idempotency key and the corresponding charge status in a database. This allows quick lookup and update.
+- **Cache**: Use a cache (e.g., Redis) to store the idempotency key and status temporarily. This can improve performance for frequent requests.
+
+#### Request Fingerprint
+
+- **Hashing**: Create a unique hash of the request parameters (excluding the idempotency key). This hash represents the essence of the request.
+- **Comparison**: Before processing the request, check if the hash already exists in the storage. If it does, the request is idempotent and can be safely ignored.
+
+#### Handling Concurrent Retries
+
+- **Locking**: Use a locking mechanism (e.g., database row lock) to ensure that only one request can process the charge at a time.
+- **Idempotency Key Validation**: Ensure that the idempotency key is unique and not already used for another request.
+
+### Example Implementation
+
+Here’s a simplified example using a database and a hash for the request fingerprint:
+
+```python
+import hashlib
+import uuid
+from sqlalchemy import create_engine, Column, String, Boolean
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+
+Base = declarative_base()
+
+class Charge(Base):
+    __tablename__ = 'charges'
+    id = Column(String, primary_key=True)
+    idempotency_key = Column(String, unique=True)
+    status = Column(String)
+
+engine = create_engine('sqlite:///charges.db')
+Base.metadata.create_all(engine)
+Session = sessionmaker(bind=engine)
+
+def create_charge(request_data):
+    session = Session()
+    idempotency_key = request_data.get('idempotency_key')
+    if not idempotency_key:
+        raise ValueError("Idempotency key is required")

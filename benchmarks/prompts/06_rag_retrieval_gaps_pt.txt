@@ -1,0 +1,1 @@
+Explique o que são "retrieval gaps" em sistemas RAG: quando o retriever não traz os chunks relevantes, causas comuns (chunking ruim, embeddings fracos, top-k baixo, mismatch de idioma), e como detectar e mitigar. Seja técnico e conciso.

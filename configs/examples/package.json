@@ -1,0 +1,14 @@
+{
+  "name": "superbrain-ollama-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "chat": "tsx ollama-openai.ts"
+  },
+  "dependencies": {
+    "openai": "^4.77.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}

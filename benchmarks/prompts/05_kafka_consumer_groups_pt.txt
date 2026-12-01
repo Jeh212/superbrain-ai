@@ -1,0 +1,1 @@
+Explique Kafka Consumer Groups para um Senior Engineer: como partições são distribuídas entre consumidores do mesmo group, o papel do group coordinator, rebalance, e o impacto de ter mais consumidores que partições. Seja técnico e conciso.
