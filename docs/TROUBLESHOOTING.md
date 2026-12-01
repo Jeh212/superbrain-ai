@@ -21,6 +21,42 @@ scripts/logs.sh open-webui
 - Esperado para `Host` != loopback. O `ollama-proxy` reescreve `Host: localhost`. Se falhar, ver
   `infrastructure/docker/ollama-proxy.conf` e `docs/ARCHITECTURE.md`.
 
+## "No models available" / seletor vazio
+O Open WebUI **persiste** a URL do Ollama no banco (`webui.db`, tabela `config`, chave `ollama.base_urls`)
+e passa a **ignorar** a env var depois disso. Se a URL salva estiver errada (ex.: `:11434` em vez do
+proxy `:11435`), não aparece modelo. Sintoma nos logs: `Cannot connect to host 127.0.0.1:11434`.
+Correção (com o container parado):
+```bash
+C="docker compose -f infrastructure/docker/docker-compose.yml --env-file .env"
+$C stop open-webui
+docker run --rm --entrypoint python3 -v "$PWD/infrastructure/docker/open-webui-data":/data \
+  ghcr.io/open-webui/open-webui:v0.13.5 -c "
+import sqlite3,json; c=sqlite3.connect('/data/webui.db')
+c.execute('update config set value=? where key=?',(json.dumps(['http://127.0.0.1:11435']),'ollama.base_urls'))
+c.execute('update config set value=? where key=?',(json.dumps('http://127.0.0.1:11435'),'rag.ollama.base_url'))
+c.execute('update config set value=? where key=?',(json.dumps(False),'openai.enable'))
+c.commit()"
+$C up -d open-webui
+```
+Ou pela UI: **Admin → Settings → Connections → Ollama API** = `http://127.0.0.1:11435`.
+
+## Resposta vem como JSON de tool call (ex.: {"name":"create_calendar_event",...})
+O Open WebUI v0.13.5 traz **calendar** e **automations** ligados por padrão, que injetam ferramentas
+nativas no contexto. Modelos locais não fazem tool-calling nativo confiável → o modelo "responde" com a
+chamada da ferramenta e o JSON vaza como texto. Desligue:
+```bash
+C="docker compose -f infrastructure/docker/docker-compose.yml --env-file .env"
+$C stop open-webui
+docker run --rm --entrypoint python3 -v "$PWD/infrastructure/docker/open-webui-data":/data \
+  ghcr.io/open-webui/open-webui:v0.13.5 -c "
+import sqlite3,json; c=sqlite3.connect('/data/webui.db')
+for k in ['calendar.enable','automations.enable','automations.webhooks.enable']:
+    c.execute('update config set value=? where key=?',(json.dumps(False),k))
+c.commit()"
+$C up -d open-webui
+```
+(ou **Admin → Settings** desligar Calendar/Automations). Para fluxos agênticos, prefira um modelo cloud.
+
 ## Modelo lento / usando CPU
 - `ollama ps` → coluna PROCESSOR. Se não for `100% GPU`, o modelo pode não caber em 8 GiB (ex.: 30b).
 - VRAM: `awk '{printf "%.2f GiB\n",$1/1073741824}' /sys/class/drm/card0/device/mem_info_vram_used`.
